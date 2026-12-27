@@ -1,0 +1,6 @@
+node_modules/
+dist/
+web/public/config.json
+__pycache__/
+*.zip
+.env*

@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.1",
+  "info": {"title":"Maintenance intake","version":"1.0"},
+  "x-amazon-apigateway-request-validators":{"body":{"validateRequestBody":true,"validateRequestParameters":false}},
+  "components":{
+    "securitySchemes":{"Login":{"type":"apiKey","name":"Authorization","in":"header","x-amazon-apigateway-authtype":"cognito_user_pools","x-amazon-apigateway-authorizer":{"type":"cognito_user_pools","providerARNs":["${Pool.Arn}"]}}},
+    "schemas":{
+      "Report":{"type":"object","required":["report"],"additionalProperties":false,"properties":{"report":{"type":"string","minLength":1,"maxLength":600}}},
+      "Draft":{"type":"object","required":["equipment","store","summary","question"],"additionalProperties":false,"properties":{"store":{"type":"string"},"equipment":{"type":"string"},"summary":{"type":"string"},"question":{"type":"string"}}}
+    }
+  },
+  "paths":{"/tickets":{
+    "post":{
+      "security":[{"Login":[]}],
+      "x-amazon-apigateway-request-validator":"body",
+      "requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Report"}}}},
+      "responses":{"200":{"description":"Editable draft","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Draft"}}}},"400":{"description":"Invalid report"},"401":{"description":"Sign in"},"502":{"description":"Invalid flow result"}},
+      "x-amazon-apigateway-integration":{"type":"aws_proxy","httpMethod":"POST","uri":"arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/${Worker.Arn}/invocations"}
+    },
+    "options":{
+      "responses":{"200":{"description":"Preflight","headers":{"Access-Control-Allow-Origin":{"schema":{"type":"string"}},"Access-Control-Allow-Headers":{"schema":{"type":"string"}},"Access-Control-Allow-Methods":{"schema":{"type":"string"}}}}},
+      "x-amazon-apigateway-integration":{"type":"mock","requestTemplates":{"application/json":"{\"statusCode\":200}"},"responses":{"default":{"statusCode":"200","responseParameters":{"method.response.header.Access-Control-Allow-Headers":"'Content-Type,Authorization'","method.response.header.Access-Control-Allow-Methods":"'POST,OPTIONS'","method.response.header.Access-Control-Allow-Origin":"'https://main.${Site.DefaultDomain}'"}}}}
+    }
+  }}
+}
