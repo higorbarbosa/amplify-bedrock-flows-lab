@@ -12,7 +12,7 @@ Start with a short report, turn it into an editable draft and change the follow-
 
 ![Browser sign-in and maintenance report processing through Amplify, Cognito, API Gateway, Lambda and a Bedrock flow](images/architecture.png)
 
-[Editable AWS diagram](images/architecture.svg) · [Diagrama e guia em português](README.pt-BR.md)
+[Editable AWS diagram](images/architecture.svg)
 
 Follow the numbers from the employee’s browser. The static site is public. The operator account controls who can generate a draft.
 
