@@ -54,7 +54,10 @@ def handler(event, context):
             flowIdentifier=os.environ['FLOW'], flowAliasIdentifier=os.environ['ALIAS'],
             inputs=[{'nodeName': 'FlowInputNode', 'nodeOutputName': 'document',
                      'content': {'document': report.strip()}}])
-        return response(200, parse(run['responseStream']))
+        draft = parse(run['responseStream'])
+        if os.getenv('REVIEW') == 'yes':
+            draft = review(report, draft)  # bundled by stack.py for experiment 3
+        return response(200, draft)
     except Exception as error:
         print('Flow failure:', type(error).__name__)
         return response(502, {'error': 'No usable draft. Your report is still available.'})

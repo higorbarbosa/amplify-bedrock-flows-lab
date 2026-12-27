@@ -32,6 +32,15 @@ def role(service, grants):
 
 
 def template(version):
+    if version not in (1, 2, 3):
+        raise ValueError("Choose experiment 1, 2 or 3")
+    # Step three intentionally reuses the exact same model snapshot.
+    checked = version == 3
+    version = min(version, 2)
+    handler = (base/'handler.py').read_text()
+    if checked:
+        handler += '\n' + (base/'review.py').read_text()
+
     site = 'https://main.${Site.DefaultDomain}'
     api = json.loads((base / 'api.json').read_text())
     api['x-amazon-apigateway-gateway-responses'] = {
@@ -81,7 +90,7 @@ def template(version):
                         'arn:aws:logs:us-east-1:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}:*')]),
         'Worker': resource('Lambda::Function', FunctionName=ref('AWS::StackName'),
                            Timeout=27, MemorySize=256, Runtime='python3.12', Handler='index.handler',
-                           Role=attr('ApiRole.Arn'), Code={'ZipFile': (base/'handler.py').read_text()},
+                           Role=attr('ApiRole.Arn'), Code={'ZipFile': handler},
                            Environment={'Variables': {'FLOW': attr('Workflow.Id'),
                                'ALIAS': attr('Live.Id'), 'ORIGIN': sub(site)}}),
         'Gateway': resource('ApiGateway::RestApi', Body=resolve(api), EndpointConfiguration={'Types':['REGIONAL']}),
@@ -97,6 +106,8 @@ def template(version):
         # Keep the original snapshot available for inspection during the upgrade.
         resources['Snapshot1'] = resource('Bedrock::FlowVersion', FlowArn=attr('Workflow.Arn'),
                                           Description='Intake rule 1')
+    if checked:
+        resources['Worker']['Properties']['Environment']['Variables']['REVIEW'] = 'yes'
     resources['Worker']['DependsOn'] = 'Logs'
     values = dict(Website=sub(site), App=attr('Site.AppId'), PoolId=ref('Pool'), Client=ref('Browser'),
                   Api=sub('https://${Gateway}.execute-api.us-east-1.amazonaws.com/lab/tickets'),
