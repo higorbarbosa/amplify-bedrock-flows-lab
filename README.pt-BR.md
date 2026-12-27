@@ -6,7 +6,7 @@ Vamos acompanhar o funcionário desde o login até a revisão do chamado. Primei
 
 **Tempo** 40 a 60 minutos com a limpeza · **Região** us-east-1 · **Custo estimado** de US$ 0 a US$ 1 para uma execução curta com dados fictícios e remoção imediata
 
-[Infraestrutura](code/stack.py) · [Cliente do lab](desk.py) · [Resultados](#5-compare-os-tres-resultados) · [Limpeza](#7-remova-os-recursos-do-lab)
+[Infraestrutura](code/stack.py) · [Cliente do lab](desk.py) · [Resultados](#5-compare-os-três-resultados) · [Limpeza](#7-remova-os-recursos-do-lab)
 
 ## Arquitetura
 
