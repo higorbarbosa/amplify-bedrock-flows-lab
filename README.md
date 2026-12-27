@@ -1,8 +1,18 @@
 # Hands-on | Building an accessible web interface with AWS Amplify and Amazon Bedrock Flows
 
-A store employee hears the alarm on Freezer 3 again. The display reads −8 °C. Yesterday the alarm stopped on its own, and the employee is about to leave for the day. What should the maintenance team ask before dispatching a technician?
+When you picture a generative AI application, a chat window probably comes to mind. Now think about the forms you fill out at work. Which one would be easier to complete if you could describe what happened in your own words and review a draft with the fields already filled in?
 
-Start with a short report, turn it into an editable draft and change the follow-up rule while the same browser page stays open. You will compare two versions of a Bedrock flow, catch a question the model missed and put that decision in a few lines of Python. The employee checks the result and chooses what to copy. This lab never opens a real ticket.
+In this hands-on lab, we’ll build that interface with **AWS Amplify** and **Amazon Bedrock Flows**. You’ll use the keyboard to generate and edit a draft, then test a new intake rule with the same page still open.
+
+**Use case: maintenance requests for a supermarket chain**
+
+Imagine you work at one of the stores. Near the end of your shift, you write this report for the maintenance team:
+
+> Freezer 3 started beeping again. The display has read −8 °C since 2 pm. It happened yesterday too, then stopped on its own.
+
+From the store floor, “Freezer 3” seems specific enough. Now imagine you’re at the maintenance desk handling requests from dozens of stores. Which store should you send the technician to? And has today’s alarm stopped yet?
+
+We’ll use those two questions to evaluate the draft. First, we’ll change the prompt and see what the model picks up. Then we’ll write a Python rule and run the same test again. The employee can edit and copy the draft before sharing it. The lab stops before anyone submits a ticket.
 
 **Time** 40–60 minutes including cleanup · **Region** us-east-1 · **Estimated cost** US$0–1 for one short run with fictional reports and immediate cleanup
 

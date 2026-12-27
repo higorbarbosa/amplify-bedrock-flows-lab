@@ -1,8 +1,18 @@
 # Hands-on | Criando uma interface web acessível com AWS Amplify e Amazon Bedrock Flows
 
-O alarme do freezer 3 voltou a tocar. O visor marca −8 °C desde as duas da tarde. Ontem aconteceu a mesma coisa, mas o barulho parou sozinho. Quem escreveu esse relato trabalha na loja e sabe exatamente onde fica o equipamento. E quem recebe os pedidos de manutenção de dezenas de lojas, como vai saber para onde enviar a equipe?
+Quando a gente pensa em criar uma aplicação com IA generativa, é bem comum imaginar uma tela de chat. Mas pense nos formulários que você já preenche no trabalho. Em qual deles seria útil escrever o que aconteceu com suas próprias palavras e receber os campos já preenchidos para revisar?
 
-Vamos acompanhar o funcionário desde o login até a revisão do chamado. Primeiro, você vai ver o que acontece quando o modelo recebe a tarefa de descobrir o que falta. Depois, vai alterar o fluxo com a página aberta, repetir o mesmo relato e decidir quais perguntas precisam de uma regra em código. A aplicação gera uma ficha para revisão e cópia. O envio à equipe fica por conta do funcionário.
+Neste hands-on, vamos construir uma interface assim com **AWS Amplify** e **Amazon Bedrock Flows**. Você vai usar o teclado para gerar e corrigir um rascunho e, depois, testar uma nova regra de atendimento com a mesma página aberta.
+
+**O caso de uso: manutenção em uma rede de supermercados**
+
+Imagine que você trabalha em uma das lojas e precisa abrir um chamado. No fim do turno, você escreve o seguinte relato:
+
+> O freezer 3 voltou a apitar. O visor marca −8 °C desde as 14h. Ontem aconteceu a mesma coisa, mas o alarme parou sozinho.
+
+Para quem está na loja, basta dizer “freezer 3”. Agora imagine que você está do outro lado, na central de manutenção, e recebe pedidos de dezenas de lojas. Para qual delas você enviaria a equipe? E o alarme de hoje, já parou?
+
+Vamos usar essas duas perguntas para avaliar a ficha gerada pela IA. Primeiro, vamos mudar o prompt e observar o que o modelo faz. Depois, vamos escrever uma regra em Python e repetir o teste. No fim, o funcionário pode editar e copiar a ficha antes de encaminhá-la. O lab termina na cópia do rascunho.
 
 **Tempo** 40 a 60 minutos com a limpeza · **Região** us-east-1 · **Custo estimado** de US$ 0 a US$ 1 para uma execução curta com dados fictícios e remoção imediata
 
