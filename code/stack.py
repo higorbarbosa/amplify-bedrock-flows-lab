@@ -93,6 +93,10 @@ def template(version):
                         RestApiId=ref('Gateway'), MethodSettings=[{'ResourcePath':'/*','HttpMethod':'*',
                             'ThrottlingBurstLimit':3,'ThrottlingRateLimit':1}])
     }
+    if version == 2:
+        # Keep the original snapshot available for inspection during the upgrade.
+        resources['Snapshot1'] = resource('Bedrock::FlowVersion', FlowArn=attr('Workflow.Arn'),
+                                          Description='Intake rule 1')
     resources['Worker']['DependsOn'] = 'Logs'
     values = dict(Website=sub(site), App=attr('Site.AppId'), PoolId=ref('Pool'), Client=ref('Browser'),
                   Api=sub('https://${Gateway}.execute-api.us-east-1.amazonaws.com/lab/tickets'),
