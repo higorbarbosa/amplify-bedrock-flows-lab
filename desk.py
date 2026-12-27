@@ -71,13 +71,18 @@ def deploy(cfg):
         raise SystemExit('Inspect the deployment in Amplify Hosting.')
 
 
-def check(cfg):
+def check(cfg, compare=False):
     result = auth.initiate_auth(ClientId=cfg['Client'], AuthFlow='USER_PASSWORD_AUTH',
         AuthParameters={'USERNAME':username,'PASSWORD':getpass.getpass('Lab password: ')})
     token = result['AuthenticationResult']['IdToken']
-    for label, payload, signed, expected in [
+    probes = [
         ('No token', {'report':sample}, False, 401), ('Missing report', {}, True, 400),
-        ('Whitespace', {'report':'   '}, True, 400), ('Valid report', {'report':sample}, True, 200)]:
+        ('Whitespace', {'report':'   '}, True, 400), ('Valid report', {'report':sample}, True, 200)]
+    if compare:
+        probes = [(title, {'report':sample + suffix}, True, 200) for title, suffix in [
+            ('No store', ''), ('Known store', ' Store 12.'),
+            ('Both known', ' Store 12. The alarm is still active.')]]
+    for label, payload, signed, expected in probes:
         headers = {'Content-Type':'application/json'}
         if signed:
             headers['Authorization'] = token
@@ -87,14 +92,19 @@ def check(cfg):
                 status, body = r.status, json.load(r)
         except urllib.error.HTTPError as e:
             status, body = e.code, json.load(e)
-        print(label, '→ HTTP', status, json.dumps(body,ensure_ascii=False))
+        if compare and status == 200:
+            print(label, '→ HTTP', status)
+            print('  Store:',body['store'] or '(missing)', ' | Equipment:',body['equipment'])
+            print('  Follow-up:',body['question'] or '(empty)')
+        else:
+            print(label, '→ HTTP', status, json.dumps(body,ensure_ascii=False))
         if status != expected:
             raise SystemExit(f'Expected {expected}. Check the troubleshooting table.')
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['user','host','check','show'])
+    parser.add_argument('action', choices=['user','host','check','compare','show'])
     args = parser.parse_args()
     stack = os.environ['STACK']
     if not re.fullmatch('desk-flow-[0-9]+(-v)?', stack):
@@ -105,7 +115,7 @@ def main():
         for key in ['Website','Api','Flow','Alias','Version']:
             print(key,cfg[key])
     else:
-        {'user':provision, 'host':deploy, 'check':check}[args.action](cfg)
+        {'user':provision, 'host':deploy, 'check':check, 'compare':lambda c:check(c, True)}[args.action](cfg)
 
 
 if __name__ == '__main__':
