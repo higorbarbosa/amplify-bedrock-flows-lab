@@ -1,0 +1,35 @@
+* {box-sizing:border-box}
+body {background:#f2f5f9;color:#162c42;font:18px/1.45 system-ui,sans-serif;margin:0}
+header {background:#132c3e;color:white;padding:14px 5%}
+header div,.row,.actions {display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header div,main {max-width:1170px;margin:auto}
+header b {font-size:21px;border-left:5px solid #ffa630;padding-left:15px}
+main {padding:36px 24px}
+small{color:#00675e;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+h1,h2,p {margin:0 0 15px}
+h1 {font-size:clamp(30px,3vw,40px);letter-spacing:-.03em}
+h2 {font-size:24px}
+p,.row{color:#435970}
+.grid,.pair {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid{margin-top:27px}
+.pair{gap:0 16px}
+.pair label:nth-child(n+3){grid-column:1/-1}
+.panel {background:white;border:1px solid #bacad5;padding:26px;border-radius:15px}
+.login {margin:7vh auto;width:min(92%,475px);padding:34px}
+label {display:block;font-weight:600}
+textarea,input {border:1px solid #62778b;border-radius:7px;width:100%;font:400 18px/1.4 system-ui;color:#142b3e;background:white;display:block;padding:9px 12px;margin:5px 0 14px}
+textarea {resize:vertical}
+#report {min-height:195px;margin-bottom:6px}
+.row {font-size:16px}
+button {background:#00665c;color:white;border:2px solid #00665c;border-radius:7px;font:600 17px system-ui;min-height:44px;padding:9px 16px;cursor:pointer}
+button:hover {text-decoration:underline}
+button:disabled {opacity:.6;cursor:default}
+.secondary {background:white;color:#005751}
+.link {background:transparent;color:#005b68;text-decoration:underline;border:0;padding:0}
+header .link {color:white}
+.actions {justify-content:flex-start;margin:22px 0 0}
+:focus-visible {outline:4px solid #a64100;outline-offset:3px}
+header :focus-visible {outline-color:#ffd289}
+[role=alert]:not(:empty),[role=status]:not(:empty),.empty {margin-top:18px;background:#e9f6f3;border-left:4px solid #00665c;padding:13px;color:#034b44}
+[role=alert]:not(:empty){background:#fff0e9;border-color:#a83200;color:#852600}
+@media(max-width:810px){.grid,.pair{grid-template-columns:1fr}main,.panel{padding:17px}.grid{margin-top:15px}header b{font-size:17px}}
