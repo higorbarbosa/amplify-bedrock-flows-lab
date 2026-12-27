@@ -46,6 +46,14 @@ def template(version):
             return [resolve(v) for v in obj]
         return sub(obj) if isinstance(obj, str) and '${' in obj else obj
 
+    def properties(value):
+        """CloudFormation Flow.Definition expects PascalCase node properties."""
+        if isinstance(value, dict):
+            return {k[0].upper()+k[1:]: properties(v) for k,v in value.items()}
+        if isinstance(value, list):
+            return [properties(v) for v in value]
+        return value
+
     version_id = 'Snapshot' + str(version)
     resources = {
         'Site': resource('Amplify::App', Name=ref('AWS::StackName'), Platform='WEB'),
@@ -61,7 +69,7 @@ def template(version):
             'arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0')]),
         'Workflow': resource('Bedrock::Flow', Name=ref('AWS::StackName'),
                              ExecutionRoleArn=attr('ModelRole.Arn'),
-                             DefinitionString=json.dumps(definition(version))),
+                             Definition=properties(definition(version))),
         version_id: resource('Bedrock::FlowVersion', FlowArn=attr('Workflow.Arn'),
                              Description='Intake rule ' + str(version)),
         'Live': resource('Bedrock::FlowAlias', Name='live', FlowArn=attr('Workflow.Arn'),
