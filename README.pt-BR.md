@@ -4,15 +4,13 @@ Quando a gente pensa em criar uma aplicação com IA generativa, é bem comum im
 
 Neste hands-on, vamos construir uma interface assim com **AWS Amplify** e **Amazon Bedrock Flows**. Você vai usar o teclado para gerar e corrigir um rascunho e, depois, testar uma nova regra de atendimento com a mesma página aberta.
 
-**O caso de uso: manutenção em uma rede de supermercados**
+## Conhecendo o Maintenance Desk
 
-Imagine que você trabalha em uma das lojas e precisa abrir um chamado. No fim do turno, você escreve o seguinte relato:
+O Maintenance Desk é um formulário de manutenção para uma rede de supermercados. O funcionário descreve o problema com as próprias palavras e recebe uma ficha que pode revisar e copiar antes de encaminhar à equipe técnica.
 
-> O freezer 3 voltou a apitar. O visor marca −8 °C desde as 14h. Ontem aconteceu a mesma coisa, mas o alarme parou sozinho.
+Imagine que, no fim do turno, alguém escreva “O freezer 3 voltou a apitar. O visor marca −8 °C desde as 14h. Ontem aconteceu a mesma coisa, mas parou sozinho.” Quem atende dezenas de lojas ainda precisa saber em qual unidade fica o freezer e se o alarme continua tocando hoje.
 
-Para quem está na loja, basta dizer “freezer 3”. Agora imagine que você está do outro lado, na central de manutenção, e recebe pedidos de dezenas de lojas. Para qual delas você enviaria a equipe? E o alarme de hoje, já parou?
-
-Vamos usar essas duas perguntas para avaliar a ficha gerada pela IA. Primeiro, vamos mudar o prompt e observar o que o modelo faz. Depois, vamos escrever uma regra em Python e repetir o teste. No fim, o funcionário pode editar e copiar a ficha antes de encaminhá-la. O lab termina na cópia do rascunho.
+Vamos comparar o que acontece quando mudamos a instrução do modelo e quando acrescentamos uma regra em Python. Observe quais informações o formulário pede para completar. O exercício termina antes da abertura de um chamado real.
 
 **Tempo** 40 a 60 minutos com a limpeza · **Região** us-east-1 · **Custo estimado** de US$ 0 a US$ 1 para uma execução curta com dados fictícios e remoção imediata
 
@@ -51,7 +49,9 @@ Comece pelo navegador. Qualquer pessoa com a URL pode ver a página de login. Pa
 ├─ 📄 [`code/stack.py`](code/stack.py) — gera o template<br>
 └─ 📄 [`lab.sh`](lab.sh) — implanta por etapas
 
-☁️ **O que será criado** · `lab.sh` — O Amplify hospeda o formulário e o Cognito cuida do login. API Gateway e Lambda enviam o relato ao Bedrock Flow para gerar um rascunho.
+☁️ **O que vamos criar na AWS?**
+
+O script `lab.sh` divide a implantação em etapas. O Amplify hospeda o formulário e o Cognito cuida do login. API Gateway e Lambda enviam o relato ao Bedrock Flow para gerar um rascunho.
 
 Use uma conta de testes da AWS com alerta de orçamento. Entre no console, selecione **US East (N. Virginia)** e abra o **CloudShell** pela barra superior. Escolha um ambiente padrão com diretório pessoal. Mantenha a aba aberta até o fim para preservar a variável STACK.
 

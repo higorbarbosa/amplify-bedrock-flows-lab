@@ -4,15 +4,13 @@ When you picture a generative AI application, a chat window probably comes to mi
 
 In this hands-on lab, we’ll build that interface with **AWS Amplify** and **Amazon Bedrock Flows**. You’ll use the keyboard to generate and edit a draft, then test a new intake rule with the same page still open.
 
-**Use case: maintenance requests for a supermarket chain**
+## Meet Maintenance Desk
 
-Imagine you work at one of the stores. Near the end of your shift, you write this report for the maintenance team:
+Maintenance Desk is a repair request form for a supermarket chain. Store employees describe a problem in their own words, then review and copy a draft for the maintenance team.
 
-> Freezer 3 started beeping again. The display has read −8 °C since 2 pm. It happened yesterday too, then stopped on its own.
+At the end of a shift, someone writes, “Freezer 3 started beeping again. The display has read −8 °C since 2 pm. It happened yesterday too, then stopped on its own.” A technician covering dozens of stores still needs to know which location to visit and whether today’s alarm has stopped.
 
-From the store floor, “Freezer 3” seems specific enough. Now imagine you’re at the maintenance desk handling requests from dozens of stores. Which store should you send the technician to? And has today’s alarm stopped yet?
-
-We’ll use those two questions to evaluate the draft. First, we’ll change the prompt and see what the model picks up. Then we’ll write a Python rule and run the same test again. The employee can edit and copy the draft before sharing it. The lab stops before anyone submits a ticket.
+We’ll change the model’s instructions and then add a Python rule. Watch which details the form asks the employee to supply. The exercise ends before anyone submits a ticket.
 
 **Time** 40–60 minutes including cleanup · **Region** us-east-1 · **Estimated cost** US$0–1 for one short run with fictional reports and immediate cleanup
 
@@ -51,7 +49,9 @@ Follow the numbers from the employee’s browser. The static site is public. The
 ├─ 📄 [`code/stack.py`](code/stack.py) — generates the template<br>
 └─ 📄 [`lab.sh`](lab.sh) — deploys in stages
 
-☁️ **What gets created** · `lab.sh` — Amplify hosts the form and Cognito handles sign-in. API Gateway and Lambda pass the report to a Bedrock Flow for a draft.
+☁️ **What will we create on AWS?**
+
+The `lab.sh` script deploys the application in stages. Amplify hosts the form and Cognito handles sign-in. API Gateway and Lambda pass the report to a Bedrock Flow for a draft.
 
 Use a sandbox AWS account, a recent browser and a billing alert. Keep real store and customer data out of the lab. Sign in to the console, select **US East (N. Virginia)** and open **CloudShell** from the top bar. Use a standard environment with a home directory. Run the shell commands from the same tab. The AWS CLI uses the current console role.
 
