@@ -44,6 +44,15 @@ Comece pelo navegador. Qualquer pessoa com a URL pode ver a página de login. Pa
 
 ### 1. Confira o acesso e abra o CloudShell
 
+#### Conhecendo a estrutura do projeto
+
+📂 **amplify-bedrock-flows-lab/**<br>
+├─ 📄 [`inspect.sh`](inspect.sh) — confere região e recursos<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — gera o template<br>
+└─ 📄 [`lab.sh`](lab.sh) — implanta por etapas
+
+☁️ **O que será criado** · `lab.sh` — O Amplify hospeda o formulário e o Cognito cuida do login. API Gateway e Lambda enviam o relato ao Bedrock Flow para gerar um rascunho.
+
 Use uma conta de testes da AWS com alerta de orçamento. Entre no console, selecione **US East (N. Virginia)** e abra o **CloudShell** pela barra superior. Escolha um ambiente padrão com diretório pessoal. Mantenha a aba aberta até o fim para preservar a variável STACK.
 
 - [ ] Confira as permissões de CloudShell, CloudFormation e dos serviços no [template](code/stack.py). A função de implantação precisa criar e passar funções IAM para Lambda e Bedrock, gerenciar a API REST, publicar no Amplify, administrar o pool de usuários e remover os recursos ao terminar.
@@ -60,6 +69,12 @@ export STACK="desk-flow-$(date +%s)"
 echo "$STACK"
 git clone https://github.com/higorbarbosa/amplify-bedrock-flows-lab.git "$STACK"
 cd "$STACK"
+ls -1
+```
+
+Confira se a listagem inclui `inspect.sh`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 bash inspect.sh region
 ```
 

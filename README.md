@@ -44,6 +44,15 @@ Follow the numbers from the employee’s browser. The static site is public. The
 
 ### 1. Check access and prepare CloudShell
 
+#### Explore the project
+
+📂 **amplify-bedrock-flows-lab/**<br>
+├─ 📄 [`inspect.sh`](inspect.sh) — checks the region and resources<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — generates the template<br>
+└─ 📄 [`lab.sh`](lab.sh) — deploys in stages
+
+☁️ **What gets created** · `lab.sh` — Amplify hosts the form and Cognito handles sign-in. API Gateway and Lambda pass the report to a Bedrock Flow for a draft.
+
 Use a sandbox AWS account, a recent browser and a billing alert. Keep real store and customer data out of the lab. Sign in to the console, select **US East (N. Virginia)** and open **CloudShell** from the top bar. Use a standard environment with a home directory. Run the shell commands from the same tab. The AWS CLI uses the current console role.
 
 - Your role needs CloudShell, CloudFormation and permission to create and delete the resources in [the template generator](code/stack.py). Include IAM role creation and PassRole for Lambda and Bedrock, the regional REST API, Amplify manual deployments, Cognito admin operations and CloudWatch Logs. The worker invokes the flow. The model role invokes Nova Micro.
@@ -58,6 +67,12 @@ export STACK="desk-flow-$(date +%s)"
 echo "$STACK"
 git clone https://github.com/higorbarbosa/amplify-bedrock-flows-lab.git "$STACK"
 cd "$STACK"
+ls -1
+```
+
+Check that the listing includes `inspect.sh`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 bash inspect.sh region
 ```
 
